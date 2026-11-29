@@ -50,12 +50,76 @@
         box-shadow:0 10px 40px #0006; padding:1.1rem 1.4rem 1rem; font-family:system-ui,sans-serif;
         font-size:.88rem; max-width:92vw; }
   #keysHelp h4{ margin:0 0 .7rem; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  #keysHelp td{ padding:.28rem .9rem .28rem 0; vertical-align:middle; }
+  #keysHelp td{ padding:.36rem .9rem .36rem 0; vertical-align:middle; }
+  #keysHelp .kcol:first-child{ display:flex; flex-direction:column; align-self:stretch; }
+  #keysHelp .kcontact{ margin-top:auto; padding-top:1.1rem; border-top:1px solid var(--border); }
+  #keysHelp .kcontact h4{ margin-bottom:.5rem; }
+  #keysHelp .kcontact p{ margin:0 0 .6rem; font-size:.84rem; line-height:1.5; }
+  .kdisc{ display:inline-flex; align-items:center; gap:.4rem; cursor:pointer; font:500 .84rem system-ui,sans-serif;
+        color:var(--fg); background:none; border:1px solid var(--border); border-radius:6px; padding:.25rem .6rem;
+        transition:color .15s, background-color .15s, border-color .15s; }
+  /* nothing wraps in the drawn control row (the rolled-out button needs the room) */
+  .kctl .ktg, .kctl .know{ white-space:nowrap; flex:0 0 auto; }
+  .kanim .kctl{ gap:.45rem; font-size:.68rem; }
+  #keysHelp .kcontact p.kanon{ margin:1.35rem 0 .45rem; }
+  .kform textarea{ width:100%; box-sizing:border-box; resize:vertical; min-height:5.5em; font:.84rem/1.45 system-ui,sans-serif;
+        color:var(--fg); background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:.45rem .55rem; }
+  .kform textarea:focus{ outline:none; border-color:var(--accent); }
+  .kform .kbot{ position:absolute; left:-9999px; }          /* spam trap: people never tick it */
+  .kfrow{ display:flex; align-items:center; gap:.7rem; margin-top:.45rem; }
+  .kstatus{ font-size:.78rem; color:var(--muted); }
+  .kdlogo{ display:inline-block; width:18px; height:13px; background:currentColor;
+        -webkit-mask:url(illustrations/discord.webp) center/contain no-repeat; mask:url(illustrations/discord.webp) center/contain no-repeat; }
+  .kdisc:hover, .kdisc:focus-visible{ color:var(--accent); background:var(--accent-soft); border-color:var(--accent); outline:none; }
+  @media (max-width:760px){ #keysHelp .kcontact{ margin-top:1.2rem; } }
   #keysHelp td:first-child{ white-space:nowrap; color:var(--muted); }
   #keysHelp kbd{ display:inline-block; min-width:1.6em; text-align:center; padding:.1rem .4rem;
         border:1px solid var(--border); border-bottom-width:2px; border-radius:5px; background:var(--bg);
         color:var(--fg); font:500 .78rem/1.3 system-ui,sans-serif; }
   #keysHelp .khint{ margin:.7rem 0 0; font-size:.76rem; color:var(--muted); }
+  #keysHelp .kbox{ max-height:90vh; overflow:auto; width:min(880px, 94vw);
+        display:grid; grid-template-columns:auto minmax(0, 400px); gap:0 2rem; align-items:start; }
+  #keysHelp .kcol + .kcol{ border-left:1px solid var(--border); padding-left:2rem; }
+  #keysHelp h5.ktitle{ margin:.1rem 0 .45rem; font-size:.86rem; font-weight:600; color:var(--fg); }
+  @media (max-width:760px){
+    #keysHelp .kbox{ grid-template-columns:minmax(0,1fr); width:min(440px, 92vw); }
+    #keysHelp .kcol + .kcol{ border-left:0; padding-left:0; margin-top:1.3rem; padding-top:1rem; border-top:1px solid var(--border); } }
+  #keysHelp .ktxt{ margin:.55rem 0 1.2rem; font-size:.82rem; line-height:1.5; color:var(--fg); }
+  /* small drawn mock-ups of the video panel (follow the light/dark theme) */
+  .kmock{ position:relative; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:.7rem .8rem; }
+  .kvid{ position:relative; width:74%; aspect-ratio:16/9; background:#000; border-radius:6px; }
+  .kplay{ position:absolute; left:50%; top:50%; width:0; height:0; transform:translate(-35%,-50%);
+        border-style:solid; border-width:9px 0 9px 15px; border-color:transparent transparent transparent #fff8; }
+  .kctl{ display:flex; align-items:center; gap:.6rem; margin-top:.55rem; font-size:.72rem; color:var(--muted); }
+  .ktg{ display:inline-flex; align-items:center; gap:.3rem; }
+  .ksw{ display:inline-block; position:relative; width:20px; height:11px; border-radius:6px; background:var(--border); }
+  .ksw::after{ content:''; position:absolute; top:1px; left:1px; width:9px; height:9px; border-radius:50%; background:#fff; }
+  .ksw.on{ background:var(--accent); } .ksw.on::after{ left:10px; }
+  .know{ font-variant-numeric:tabular-nums; padding:.1rem .35rem; border:1px solid transparent; border-radius:5px; white-space:nowrap; }
+  .know.hov{ color:var(--accent); background:var(--accent-soft); border-color:var(--accent); }
+  .kch{ margin-top:.65rem; display:grid; gap:.35rem; }
+  .kch i{ display:block; height:7px; border-radius:4px; background:var(--border); opacity:.8; }
+  .ktext{ margin:0 0 .2rem; font-family:Georgia,serif; font-size:.8rem; line-height:1.55; color:var(--fg); }
+  /* animation: select → button rolls out → cursor clicks it → "copied" (8 s loop) */
+  .kchl{ margin:.75rem 0 .4rem; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  /* tip 2 is driven by a small script (select → roll out → click → highlight), see tipAnim() */
+  .kmock.kanim{ isolation:isolate; }
+  .ktext{ position:relative; }
+  .ksel{ position:relative; z-index:1; transition:color .4s; }
+  .ksel.shared{ color:#1e2226; }
+  .kbar{ position:absolute; z-index:0; left:0; top:0; height:0; background:#7fb2ff66; transform-origin:0 50%;
+        transform:scaleX(0); will-change:transform; transition:background-color .4s; pointer-events:none; }
+  .kanim.shared .kbar{ background:#e9d2fd; }
+  .kexp{ display:inline-block; max-width:0; overflow:hidden; vertical-align:bottom; transition:max-width .35s ease; }
+  .kanim .know{ transition:color .25s, background-color .25s, border-color .25s; }
+  .kanim .know.sel{ color:var(--accent); background:var(--accent-soft); border-color:var(--accent); }
+  .kanim .know.sel .kexp{ max-width:12em; }
+  .kcur{ position:absolute; left:0; top:0; pointer-events:none; z-index:2; will-change:transform; }
+  .kcur svg{ display:none; } .kcur[data-k="arrow"] .ca, .kcur[data-k="text"] .ct, .kcur[data-k="hand"] .ch{ display:block; }
+  .ktoast{ position:absolute; right:.7rem; top:-.75rem; font-size:.68rem; background:#000c; color:#fff; padding:.2rem .5rem;
+        border-radius:6px; opacity:0; transition:opacity .25s; }
+  .ktoast.show{ opacity:1; }
+  .khand{ position:absolute; pointer-events:none; }
   @media print{ #keysBtn, #keysHelp{ display:none !important; } }
   @media (hover:none) and (pointer:coarse){ #keysBtn{ display:none; } }   /* touch screens: no keyboard */
   #themeBtn .eclipse{ width:15px; height:15px; display:block;
@@ -267,7 +331,7 @@
         bottom:calc(6px + (100% - 12px) * var(--pos, .43)); background:var(--accent);
         border:2px solid var(--card); box-shadow:0 0 0 1px var(--accent); pointer-events:none;
         transition:bottom .12s ease; }
-  #qtip{ position:fixed; z-index:400; pointer-events:none; background:#111c; color:#fff;
+  #qtip{ position:fixed; z-index:600; pointer-events:none; background:#111c; color:#fff;
         font-family:system-ui,sans-serif; font-size:.75rem; padding:.25rem .5rem; border-radius:6px;
         opacity:0; transition:opacity .12s; white-space:nowrap; }
   #qtip.show{ opacity:1; }
@@ -425,7 +489,7 @@
     article a, sup.footnote-ref a{ color:#000; }
   }
 
-  #toast{ position:fixed; top:4.2rem; left:50%; transform:translateX(-50%); z-index:300;
+  #toast{ position:fixed; top:4.2rem; left:50%; transform:translateX(-50%); z-index:500;
         background:#000c; color:#fff; font-family:system-ui,sans-serif; font-size:.85rem;
         padding:.35rem .8rem; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
   #toast.show{ opacity:1; }
@@ -518,7 +582,7 @@
     <input id="searchBox" type="search" placeholder="Search transcripts…" autocomplete="off">
     <div id="searchResults"></div>
   </span>
-  <button id="keysBtn" type="button" aria-label="Keyboard shortcuts" data-tip="Keyboard shortcuts (?)">?</button>
+  <button id="keysBtn" type="button" aria-label="Shortcuts and tips" data-tip="Shortcuts and tips (?)">?</button>
   <button id="themeBtn" type="button" title="Toggle light/dark mode" aria-label="Toggle color theme">
     <svg class="eclipse" viewBox="0 0 24 24" aria-hidden="true">
       <circle class="ring" cx="12" cy="12" r="8.25"></circle>
@@ -528,7 +592,8 @@
 <div id="app"><p class="loading wrap">Loading…</p></div>
 <div id="fnpop"></div>
 <div id="lightbox"><img alt=""></div>
-<div id="keysHelp" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="kbox">
+<div id="keysHelp" role="dialog" aria-modal="true" aria-label="Shortcuts and tips"><div class="kbox">
+ <div class="kcol">
   <h4>Keyboard shortcuts</h4>
   <table>
     <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
@@ -537,10 +602,44 @@
     <tr><td><kbd>J</kbd> <kbd>L</kbd></td><td>Back / forward 10 seconds</td></tr>
     <tr><td><kbd>Shift</kbd> + <kbd>&lt;</kbd> <kbd>&gt;</kbd></td><td>Slower / faster</td></tr>
     <tr><td><kbd>/</kbd></td><td>Search transcripts</td></tr>
-    <tr><td><kbd>Esc</kbd></td><td>Close search, pop-ups, a pinned figure</td></tr>
     <tr><td><kbd>?</kbd></td><td>Show this list</td></tr>
   </table>
   <p class="khint">Video keys work on a transcript page with a video.</p>
+  <div class="kcontact">
+    <h4>Contact</h4>
+    <p>Found a mistake or a problem in a transcript? Message me on Discord:</p>
+    <button class="kdisc" id="kDiscord" type="button" data-tip="Click to copy">
+      <i class="kdlogo" aria-hidden="true"></i>
+      <span>jheb</span></button>
+    <p class="kanon">Or, if you prefer, send a message anonymously:</p>
+    <form id="kAnon" class="kform">
+      <textarea name="message" rows="4" required maxlength="5000" placeholder="Your message…"></textarea>
+      <input type="checkbox" name="botcheck" class="kbot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="kfrow"><button type="submit" class="kdisc">Send</button><span class="kstatus" aria-live="polite"></span></div>
+    </form>
+  </div>
+ </div>
+ <div class="kcol">
+  <h4 class="ktips">Tips</h4>
+  <h5 class="ktitle">Copy a link to the current moment</h5>
+  <!-- tip 1: the time under the video copies a link -->
+  <div class="kmock" aria-hidden="true">
+    <div class="kvid"><span class="kplay"></span></div>
+    <div class="kctl"><span class="ktg">Auto-scroll <i class="ksw on"></i></span><span class="ktg">Sentences <i class="ksw"></i></span><span class="know hov" id="kTime1">42:38</span></div>
+    <div class="kchl">Chapters</div>
+    <div class="kch"><i style="width:72%"></i><i style="width:58%"></i><i style="width:66%"></i></div>
+    <svg class="khand" width="18" height="20" viewBox="0 0 20 22"><path d="M7 1.2c.9 0 1.6.7 1.6 1.6v6l.5-.1c.9-.2 1.7.4 1.8 1.3v.3l.4-.1c.9-.2 1.7.4 1.8 1.3l.1.4.5-.1c.9-.1 1.7.5 1.8 1.4l.4 3.6c.2 2.3-1.2 4.4-3.4 5l-.8.2c-1.9.5-4-.2-5.1-1.8L2.4 14c-.5-.8-.3-1.8.5-2.2.7-.4 1.6-.3 2.1.4l.4.6V2.8c0-.9.7-1.6 1.6-1.6z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg>
+  </div>
+  <p class="ktxt">Click the time under the video to copy a link to this transcript that opens the video at that moment.</p>
+  <!-- tip 2 (animated, loops): select text, then copy a link to the selection -->
+  <h5 class="ktitle">Copy a link to a selected passage</h5>
+  <div class="kmock kanim" aria-hidden="true">
+    <p class="ktext">…the boundary problem gets solved by <span class="ksel">topological boundaries in the field</span>, which are frame-invariant…</p>
+    <div class="kctl"><span class="ktg">Auto-scroll <i class="ksw on"></i></span><span class="ktg">Sentences <i class="ksw on"></i></span><span class="know"><span class="kexp">Copy link to selection&nbsp;·&nbsp;</span>42:38</span></div>
+    <span class="kcur" data-k="text"><svg class="ca" width="14" height="20" viewBox="0 0 14 20"><path d="M1 1v15l3.6-3.4 2.4 5.6 2.6-1.1-2.4-5.5H12z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="ct" width="10" height="20" viewBox="0 0 10 20"><path d="M2 1.5h1.6c.8 0 1.4.6 1.4 1.4v14.2c0 .8-.6 1.4-1.4 1.4H2M8 1.5H6.4C5.6 1.5 5 2.1 5 2.9v14.2c0 .8.6 1.4 1.4 1.4H8" fill="none" stroke="#000" stroke-width="2.6"/><path d="M2 1.5h1.6c.8 0 1.4.6 1.4 1.4v14.2c0 .8-.6 1.4-1.4 1.4H2M8 1.5H6.4C5.6 1.5 5 2.1 5 2.9v14.2c0 .8.6 1.4 1.4 1.4H8" fill="none" stroke="#fff" stroke-width="1.1"/></svg><svg class="ch" width="18" height="20" viewBox="0 0 20 22"><path d="M7 1.2c.9 0 1.6.7 1.6 1.6v6l.5-.1c.9-.2 1.7.4 1.8 1.3v.3l.4-.1c.9-.2 1.7.4 1.8 1.3l.1.4.5-.1c.9-.1 1.7.5 1.8 1.4l.4 3.6c.2 2.3-1.2 4.4-3.4 5l-.8.2c-1.9.5-4-.2-5.1-1.8L2.4 14c-.5-.8-.3-1.8.5-2.2.7-.4 1.6-.3 2.1.4l.4.6V2.8c0-.9.7-1.6 1.6-1.6z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/></svg></span><span class="ktoast">Link to selection copied</span>
+  </div>
+  <p class="ktxt">Select any text in the transcript and the time turns into <em>Copy link to selection</em>: the link opens the transcript with that passage highlighted and the video at the moment it is spoken.</p>
+ </div>
 </div></div>
 <button id="resume">↩ Continue where you left off</button>
 <button class="drawerTab left" id="drawerL" title="Transcripts">☰ Transcripts</button>
@@ -1162,6 +1261,110 @@ function initSpeedSlider(){
   document.addEventListener('pointerdown', hide, true);
 })();
 let toastT = null;
+/* ---- shortcuts and tips panel ---- */
+function toggleHelp(on){
+  const h = $('#keysHelp');
+  on = (on === undefined) ? !h.classList.contains('open') : on;
+  h.classList.toggle('open', on);
+  if (on){
+    const t = $('#kTime1'), hand = h.querySelector('.khand'), box = t.closest('.kmock');
+    const r = t.getBoundingClientRect(), b = box.getBoundingClientRect();
+    hand.style.left = (r.left - b.left + r.width * 0.55 - 5) + 'px';     // fingertip on the time
+    hand.style.top = (r.top - b.top + r.height * 0.45) + 'px';
+    tipAnim.start();
+  } else tipAnim.stop();
+}
+const tipAnim = (() => {
+  // The selection is drawn as one bar per text line behind the words, grown with a transform,
+  // and the cursor moves with a transform too: the animation never restyles or re-lays-out text.
+  // Positions are measured once per loop.
+  let raf = 0, t0 = 0, pos = null, bars = [], lastLoop = -1;
+  const D = 9000;                                        // one loop, ms
+  const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const box = () => document.querySelector('#keysHelp .kanim');
+  function measure(b){
+    const br = b.getBoundingClientRect(), sel = b.querySelector('.ksel'), tn = sel.firstChild;
+    const rel = r => ({x: r.left - br.left, y: r.top - br.top, w: r.width, h: r.height});
+    const rg = document.createRange(), cs = [];
+    for (let i = 0; i < tn.data.length; i++){ rg.setStart(tn, i); rg.setEnd(tn, i + 1); cs.push(rel(rg.getBoundingClientRect())); }
+    const lines = [];                                    // contiguous runs of characters on one line
+    cs.forEach((c, i) => {
+      const L = lines[lines.length - 1];
+      if (L && Math.abs(c.y - L.y) < c.h / 2){ L.x2 = c.x + c.w; L.i2 = i; }
+      else lines.push({x: c.x, x2: c.x + c.w, y: c.y, h: c.h, i1: i, i2: i});
+    });
+    const btn = b.querySelector('.know'), was = btn.classList.contains('sel'), ex = btn.querySelector('.kexp');
+    btn.style.transition = ex.style.transition = 'none';
+    btn.classList.add('sel'); const open = rel(btn.getBoundingClientRect());   // the rolled-out button
+    btn.classList.toggle('sel', was); void btn.offsetWidth;
+    btn.style.transition = ex.style.transition = '';
+    bars.forEach(x => x.remove());
+    bars = lines.map(L => {
+      const d = document.createElement('i'); d.className = 'kbar';
+      d.style.left = L.x + 'px'; d.style.top = L.y + 'px'; d.style.width = (L.x2 - L.x) + 'px'; d.style.height = L.h + 'px';
+      b.appendChild(d); return d;
+    });
+    pos = {c: cs, lines, btn: open};
+  }
+  function frame(now){
+    const b = box();
+    if (!b) return;
+    const loop = Math.floor((now - t0) / D);
+    if (loop !== lastLoop || !pos){ measure(b); lastLoop = loop; }
+    const t = ((now - t0) % D) / D * 9;                    // seconds into the loop
+    const btn = b.querySelector('.know'), cur = b.querySelector('.kcur'), toast = b.querySelector('.ktoast');
+    const P = pos.c, first = P[0], last = P[P.length - 1];
+    let x, y, kind = 'text', k = 0;                        // k = fraction of the phrase selected
+    // 0–0.7 s: wait at the start · 0.7–2.7 s: drag, the selection follows the cursor
+    if (t < 0.7){ x = first.x; y = first.y + first.h / 2; }
+    else if (t < 2.7){
+      k = ease((t - 0.7) / 2);
+      const f = k * P.length, i = Math.min(P.length - 1, Math.floor(f)), c = P[i];
+      x = c.x + c.w * Math.min(1, f - i); y = c.y + c.h / 2;
+    } else k = 1;
+    if (t >= 8.6) k = 0;
+    const endX = (t >= 0.7 && t < 2.7) ? x : null;
+    pos.lines.forEach((L, j) => {                          // how much of each line is covered
+      let fr;
+      if (k >= 1 || (endX === null && k > 0)) fr = 1;
+      else if (k <= 0) fr = 0;
+      else {
+        const i = Math.floor(k * P.length);
+        fr = i > L.i2 ? 1 : i < L.i1 ? 0 : (endX - L.x) / (L.x2 - L.x);
+      }
+      bars[j].style.transform = 'scaleX(' + Math.max(0, Math.min(1, fr)).toFixed(4) + ')';
+    });
+    btn.classList.toggle('sel', t >= 2.9 && t < 5.2);
+    b.classList.toggle('shared', t >= 5.4 && t < 8.6);    // what the link opens: the passage in lilac
+    b.querySelector('.ksel').classList.toggle('shared', t >= 5.4 && t < 8.6);
+    // 3.1–4.1 s: cursor travels to the middle of the rolled-out button, turning into a hand on it
+    const bx = pos.btn.x + pos.btn.w * 0.5, by = pos.btn.y + pos.btn.h * 0.55;
+    const ex = last.x + last.w, ey = last.y + last.h / 2;
+    if (t >= 2.7 && t < 3.1){ x = ex; y = ey; kind = 'arrow'; }
+    else if (t >= 3.1 && t < 4.1){ const q = ease(t - 3.1); x = ex + (bx - ex) * q; y = ey + (by - ey) * q; kind = q > .85 ? 'hand' : 'arrow'; }
+    else if (t >= 4.1){ x = bx; y = by; kind = 'hand'; }
+    const down = t >= 4.5 && t < 4.7;                      // click
+    toast.classList.toggle('show', t >= 4.7 && t < 6.2);
+    if (t >= 8.6){ x = first.x; y = first.y + first.h / 2; kind = 'text'; }
+    if (cur.dataset.k !== kind) cur.dataset.k = kind;
+    const hot = kind === 'arrow' ? [1, 1] : kind === 'hand' ? [6, 1] : [5, 10];   // hotspot of each cursor
+    cur.style.transform = 'translate(' + (x - hot[0]).toFixed(1) + 'px,' + (y - hot[1]).toFixed(1) + 'px)' + (down ? ' scale(.82)' : '');
+    raf = requestAnimationFrame(frame);
+  }
+  return {
+    start(){
+      cancelAnimationFrame(raf);
+      const b = box(); if (!b) return;
+      pos = null; lastLoop = -1;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+        measure(b); bars.forEach(x => x.style.transform = 'scaleX(1)');
+        b.querySelector('.know').classList.add('sel'); b.querySelector('.kcur').style.display = 'none'; return;
+      }
+      t0 = performance.now(); raf = requestAnimationFrame(frame);
+    },
+    stop(){ cancelAnimationFrame(raf); }
+  };
+})();
 function hideToast(){ const el = document.getElementById('toast'); if (el) el.classList.remove('show'); clearTimeout(toastT); }
 function showToast(txt, ms){
   let el = document.getElementById('toast');
@@ -1331,8 +1534,31 @@ function initGlobalUI(){
   });
 
   // keyboard-shortcuts list: the ? button, the ? key, a click outside the box closes it
-  $('#keysBtn').addEventListener('click', () => $('#keysHelp').classList.toggle('open'));
-  $('#keysHelp').addEventListener('click', e => { if (!e.target.closest('.kbox')) $('#keysHelp').classList.remove('open'); });
+  $('#keysBtn').addEventListener('click', () => toggleHelp());
+  // anonymous message → Web3Forms → e-mail (the access key is meant to be public; it only allows sending)
+  $('#kAnon').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, st = f.querySelector('.kstatus'), btn = f.querySelector('button');
+    const msg = f.message.value.trim();
+    if (!msg){ st.textContent = 'Write a message first.'; return; }
+    btn.disabled = true; st.textContent = 'Sending…';
+    try{
+      const r = await fetch('https://api.web3forms.com/submit', {method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({access_key: 'e4ed2dc5-c9da-43c3-bb8f-3df510febf6c',
+          subject: "Andrés' Transcripts: anonymous message", from_name: "Andrés' Transcripts",
+          message: msg, page: curNote ? curNote.title : 'home', botcheck: f.botcheck.checked})});
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.success !== false){ st.textContent = 'Message sent. Thank you!'; f.reset(); }
+      else st.textContent = 'Could not send (' + (j.message || r.status) + '). Try again later.';
+    }catch(err){ st.textContent = 'Could not send. Check your connection and try again.'; }
+    btn.disabled = false;
+  });
+  $('#kDiscord').addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText('jheb'); showToast('Discord username copied: jheb'); }
+    catch(e){ showToast('Copy failed'); }
+  });
+  $('#keysHelp').addEventListener('click', e => { if (!e.target.closest('.kbox')) toggleHelp(false); });
 
   // keyboard
   document.addEventListener('keyup', e => {
@@ -1359,13 +1585,13 @@ function initGlobalUI(){
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape'){
-      $('#keysHelp').classList.remove('open');
+      toggleHelp(false);
       lb.classList.remove('open'); hideFnPop(0); closeSearch(); hideResume(); closeDrawers();
       return;
     }
     if (e.target.matches('input, textarea, select') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '/'){ e.preventDefault(); sb.focus(); return; }
-    if (e.key === '?'){ e.preventDefault(); $('#keysHelp').classList.toggle('open'); return; }
+    if (e.key === '?'){ e.preventDefault(); toggleHelp(); return; }
     if (!curNote) return;
     if (e.key === ' ' && player && player.getPlayerState){
       e.preventDefault();
