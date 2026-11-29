@@ -6,7 +6,7 @@ Hello, hello everybody. Today we're going to talk about the big picture — the 
 
 But before we go into that — the qualia of the day is black salt, also called **kala namak**,[^kala-namak] which I first heard of in Luca Turin's book *The Secret of Scent*,[^secret-of-scent] where he walks you through all of the aromatic molecules, the aroma chemicals, and tells you why each of them smells the way it does. It's an interesting read, and I appreciate this recommendation.
 
-He specifically says: put a tiny little bit in a smoothie, and as long as it's just a little bit, people will love it and will have no idea why it tastes slightly better than normal. But there are a lot of other uses. If you add it to a salad — say, an attempt at a vegan egg salad — it's going to taste like egg. It contains a mineral called greigite,[^greigite] which is a sulfur-containing mineral. *(I don't know how to pronounce it. I suppose it's the mineral of Greg — Greg's mineral.)* So this tastes a little bit sulfuraceous, and very salty.
+He specifically says: put a tiny little bit in a smoothie, and as long as it's just a little bit, people will love it and will have no idea why it tastes slightly better than normal. But there are a lot of other uses. If you add it to a salad — say, an attempt at a vegan egg salad — it's going to taste like egg. It contains a mineral called greigite, which is a sulfur-containing mineral. *(I don't know how to pronounce it. I suppose it's the mineral of Greg — Greg's mineral.)* So this tastes a little bit sulfuraceous, and very salty.
 
 *Wow. It's not bad — the valence of it is definitely not bad. Luca Turin calls it part of a hell's kitchen, but actually it's pretty neutral; it's just a strong taste. It will definitely make pretty much anything richer. It will make you believe there are eggs in it.*
 
@@ -225,8 +225,6 @@ And that's about it. So, thank you so much, and infinite bliss! Yay!
 [^kala-namak]: Kala namak, or "black salt," is a kiln-fired rock salt used as a condiment across South Asia; it is composed largely of sodium chloride, and its aroma comes from its sulfur content. [Wikipedia: Kala namak](https://en.wikipedia.org/wiki/Kala_namak)
 
 [^secret-of-scent]: Luca Turin, *The Secret of Scent: Adventures in Perfume and the Science of Smell* (Faber & Faber, 2006).
-
-[^greigite]: Greigite (Fe₃S₄, iron(II,III) sulfide) is the mineral that gives kala namak its brownish-pink to dark violet color. Its characteristic eggy smell comes chiefly from hydrogen sulfide, alongside sodium sulfide and other sulfur compounds formed during kiln-firing. [Wikipedia: Greigite](https://en.wikipedia.org/wiki/Greigite)
 
 [^kegan]: Robert Kegan's five "orders of consciousness," which extend Piagetian stage theory into adulthood: the impulsive mind, the instrumental (or imperial) mind, the socialized mind, the self-authoring mind, and the self-transforming mind. [Wikipedia: Constructive developmental framework](https://en.wikipedia.org/wiki/Constructive_developmental_framework) An introduction: Natali Morad, ["How To Be An Adult — Kegan's Theory of Adult Development"](https://medium.com/@NataliMorad/how-to-be-an-adult-kegans-theory-of-adult-development-d63f4311b553) (Medium).
 
