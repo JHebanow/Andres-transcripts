@@ -116,7 +116,7 @@
   .kanim .know.sel .kexp{ max-width:12em; }
   .kcur{ position:absolute; left:0; top:0; pointer-events:none; z-index:2; will-change:transform; }
   .kcur svg{ display:none; } .kcur[data-k="arrow"] .ca, .kcur[data-k="text"] .ct, .kcur[data-k="hand"] .ch{ display:block; }
-  .ktoast{ position:absolute; right:.7rem; top:-.75rem; font-size:.68rem; background:#000c; color:#fff; padding:.2rem .5rem;
+  .ktoast{ position:absolute; z-index:3; white-space:nowrap; right:.7rem; top:-.75rem; font-size:.68rem; background:#111; color:#fff; padding:.2rem .5rem;
         border-radius:6px; opacity:0; transition:opacity .25s; }
   .ktoast.show{ opacity:1; }
   .khand{ position:absolute; pointer-events:none; }
