@@ -266,11 +266,10 @@
      top accent line slides to the chosen part */
   .vtabs{ position:relative; display:inline-flex; align-self:flex-start; margin:0 0 0 0;
         border:1px solid var(--border); border-bottom:0; overflow:hidden; background:var(--card);
-        transform:skewX(-14deg); transform-origin:bottom left; font-family:system-ui,sans-serif; }
+        border-radius:10px 10px 0 0; font-family:system-ui,sans-serif; }
   .vtabs .vtab{ all:unset; position:relative; z-index:1; cursor:pointer; user-select:none;
         font-size:.82rem; padding:.42rem 1.15rem; color:var(--muted); transition:color .25s; }
   .vtabs .vtab + .vtab{ border-left:1px solid var(--border); }
-  .vtabs .vtab > span{ display:inline-block; transform:skewX(14deg); }
   .vtabs .vtab:hover{ color:var(--fg); }
   .vtabs .vtab.on{ color:var(--fg); }
   .vtabs .vtab:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
@@ -1305,6 +1304,11 @@ const tipAnim = (() => {
       b.appendChild(d); return d;
     });
     pos = {c: cs, lines, btn: open};
+    const toast = b.querySelector('.ktoast');              // "copied" message sits just above the button
+    toast.style.right = 'auto';
+    toast.style.left = (open.x + open.w / 2) + 'px';
+    toast.style.top = (open.y - toast.offsetHeight - 6) + 'px';
+    toast.style.transform = 'translateX(-50%)';
   }
   function frame(now){
     const b = box();
