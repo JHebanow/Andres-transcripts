@@ -2413,7 +2413,10 @@ function selectionLink(){
   if (!art.contains(r.commonAncestorContainer)) return null;
   const startEl = (r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement);
   if (startEl.closest('.footnotes, .further, #paraRail')) return null;
-  const text = sel.toString().replace(/\s+/g, ' ').trim();
+  // selected text without footnote numbers ("[4]") and heading chips: they aren't searched for later
+  const frag = r.cloneContents();
+  frag.querySelectorAll('sup.footnote-ref, .chip, .lnk').forEach(x => x.remove());
+  const text = frag.textContent.replace(/\s+/g, ' ').trim();
   if (text.length < 2) return null;
   // time: the sentence (or paragraph, or chapter) the selection starts in
   let t = null, v = activeVid;
@@ -2459,7 +2462,7 @@ function showSharedText(q){
     if (ws && (flat.endsWith(' ') || !flat)) continue;
     flat += ws ? ' ' : text[i]; map.push(i);
   }
-  const needle = q.replace(/\s+/g, ' ').trim();
+  const needle = q.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').trim();   // links made before footnote numbers were dropped
   let k = flat.indexOf(needle);
   if (k < 0) k = flat.toLowerCase().indexOf(needle.toLowerCase());
   if (k < 0){ locateAndFlash(q); return; }
