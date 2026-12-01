@@ -378,7 +378,7 @@
   html.is-dark article figure.fig figcaption{ color:#4a4f57; }
   html.is-dark article figure.fig figcaption a{ color:#5b3fa0; }
   article hr{ border:none; border-top:1px solid var(--border); margin:2rem 0; }
-  article blockquote{ border-left:3px solid var(--accent); margin:1rem 0; padding:.1rem 1rem;
+  article blockquote{ border-left:3px solid color-mix(in srgb, var(--accent) 45%, var(--border)); margin:1rem 0; padding:.1rem 1rem;
         color:var(--muted); }
 
   /* dialogue: one accent colour per speaker, one continuous line per turn */
@@ -1231,8 +1231,9 @@ function initSpeedSlider(){
   sl.addEventListener('pointercancel', () => { dragging = false; });
   sl.addEventListener('keydown', e => {
     const k = e.key;
-    if (k === 'ArrowUp' || k === 'ArrowRight'){ changeRate(1); e.preventDefault(); e.stopPropagation(); }
-    else if (k === 'ArrowDown' || k === 'ArrowLeft'){ changeRate(-1); e.preventDefault(); e.stopPropagation(); }
+    // ↑/↓ change the speed; ← / → keep their usual job (skip 5 s) even when the slider has focus
+    if (k === 'ArrowUp'){ changeRate(1); e.preventDefault(); e.stopPropagation(); }
+    else if (k === 'ArrowDown'){ changeRate(-1); e.preventDefault(); e.stopPropagation(); }
     else if (k === 'Home'){ setRateIndex(0); e.preventDefault(); }
     else if (k === 'End'){ setRateIndex(playRates().length - 1); e.preventDefault(); }
   });
@@ -2137,8 +2138,12 @@ function syncNow(force){
     if (s.t <= t + SYNC_LEAD) active = s;
   }
   document.querySelectorAll('section.chunk.active').forEach(x => { if (!active || x !== active.el) x.classList.remove('active'); });
-  const para = syncPara(t);                     // paragraph-level sync, when a sync file exists
-  updateSentence(para, t);
+  let para = syncPara(t);                       // paragraph-level sync, when a sync file exists
+  // "chapterCards" notes: a chapter starts at its on-screen title card, before he starts speaking
+  // about it; in between, the heading is current (scrolled to, marked on the right, no highlight)
+  if (para && curNote && curNote.chapterCards && active && para.sec !== active.el)
+    para = active.hi || (active.hi = {el: active.head, heading: true, sec: active.el, first: true, v: active.v});
+  updateSentence(para && !para.heading ? para : null, t);
   if (para){
     const changed = para !== curPara;
     if (changed) setPara(para);
@@ -2205,10 +2210,11 @@ async function loadParaSync(note, params){
     }
     if (hit < 0){ missed.push(el); continue; }   // paragraph not in the file: it inherits the one before
     j = hit + 1;
+    if (list[hit].u) continue;                   // a quote only shown on screen, never read out: never highlighted
     const sec = el.closest('section.chunk');
     const s = sections.find(x => x.el === sec);
     const item = {el, t: +list[hit].t || 0, s: Array.isArray(list[hit].s) ? list[hit].s : null,
-                  se: Array.isArray(list[hit].se) ? list[hit].se : [], v: list[hit].v != null ? +list[hit].v : (s ? s.v : 0),
+                  se: Array.isArray(list[hit].se) ? list[hit].se : [], x: list[hit].x != null ? +list[hit].x : null, v: list[hit].v != null ? +list[hit].v : (s ? s.v : 0),
                   sec, first: !seen.has(sec)};
     seen.add(sec);
     paraItems.push(item);
@@ -2257,7 +2263,7 @@ function alignToChapters(){
         it.t = Math.min(it.t, sec.t);
         if (it.s) it.s = it.s.map(x => Math.min(x, sec.t));
       } else {
-        if (i === fi) it.t = sec.t; else it.t = Math.max(it.t, sec.t);
+        if (i === fi && !(curNote && curNote.chapterCards)) it.t = sec.t; else it.t = Math.max(it.t, sec.t);
         if (it.s) it.s = it.s.map(x => Math.max(x, it.t));
       }
     });
@@ -2275,7 +2281,7 @@ function syncPara(t){
 function setPara(p){
   if (curPara){ curPara.el.classList.remove('para-on'); ['--pl','--pr','--pvt','--pvb'].forEach(v => curPara.el.style.removeProperty(v)); }
   curPara = p;
-  p.el.classList.add('para-on');
+  if (!p.heading) p.el.classList.add('para-on');
   placeParaMark();
 }
 const PARA_PAD = 6;                              // px the band reaches above/below the paragraph
@@ -2284,7 +2290,7 @@ function placeParaMark(){
   if (!rail || !mark || !art || !curPara) return;
   const el = curPara.el, a = art.getBoundingClientRect(), r = el.getBoundingClientRect();
   // band from the chapter's left bar to its right edge, whatever the paragraph's indent
-  const sec = el.closest('section.chunk');
+  const sec = curPara.heading ? null : el.closest('section.chunk');
   if (sec){
     const sr = sec.getBoundingClientRect(), bl = parseFloat(getComputedStyle(sec).borderLeftWidth) || 0;
     el.style.setProperty('--pl', Math.max(0, r.left - sr.left - bl) + 'px');
@@ -2384,6 +2390,7 @@ function sentRanges(item){
 function updateSentence(item, t){
   if (!canSent) return;
   if (!sentOn || !item){ clearSent(); return; }
+  if (item.x != null && item.x <= t + SYNC_LEAD){ clearSent(); return; }   // after a read quote: its "— source" line is never highlighted
   const rs = sentRanges(item);
   if (!rs){ clearSent(); return; }
   let i = 0;
