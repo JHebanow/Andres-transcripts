@@ -2744,10 +2744,14 @@
       "slug": "hyperbolic-buddhist-multiverse",
       "title": "The Hyperbolic Geometry of the Buddhist Multiverse: Making Sense of the Avatamsaka Sutra",
       "navTitle": "The Hyperbolic Buddhist Multiverse",
-      "youtube": "33pN0OGMpA4",
+      "youtube": "j3UjJPC-zrg",
       "videos": [
         {
-          "label": "Watch",
+          "label": "Without music",
+          "id": "j3UjJPC-zrg"
+        },
+        {
+          "label": "With music",
           "id": "33pN0OGMpA4"
         }
       ],
@@ -2756,90 +2760,175 @@
       "timestamps": [
         {
           "h": "The qualia of the day: the square",
-          "t": 30
+          "t": 30.2,
+          "ts": [
+            30.2,
+            30
+          ]
         },
         {
           "h": "Why the shape of the multiverse?",
-          "t": 122
+          "t": 123.0,
+          "ts": [
+            123.0,
+            122
+          ]
         },
         {
           "h": "Realms as states of consciousness",
-          "t": 328
+          "t": 330.3,
+          "ts": [
+            330.3,
+            328
+          ]
         },
         {
           "h": "Buddha pop",
-          "t": 523
+          "t": 529.7,
+          "ts": [
+            529.7,
+            523
+          ]
         },
         {
           "h": "An exotic geometry for the multiverse",
-          "t": 613
+          "t": 622.5,
+          "ts": [
+            622.5,
+            613
+          ]
         },
         {
           "h": "The ten directions",
-          "t": 654
+          "t": 663,
+          "ts": [
+            663,
+            654
+          ]
         },
         {
           "h": "Mount Sumeru",
-          "t": 752
+          "t": 763.5,
+          "ts": [
+            763.5,
+            752
+          ]
         },
         {
           "h": "HyperTiles",
-          "t": 885
+          "t": 900,
+          "ts": [
+            900,
+            885
+          ]
         },
         {
           "h": "Below the wind spheres",
-          "t": 1026
+          "t": 1045,
+          "ts": [
+            1045,
+            1026
+          ]
         },
         {
           "h": "Upside-down and sideways lands",
-          "t": 1100
+          "t": 1121,
+          "ts": [
+            1121,
+            1100
+          ]
         },
         {
           "h": "The Dharma realm in every atom",
-          "t": 1173
+          "t": 1194.5,
+          "ts": [
+            1194.5,
+            1173
+          ]
         },
         {
           "h": "The tip of a hair",
-          "t": 1362
+          "t": 1391.5,
+          "ts": [
+            1391.5,
+            1362
+          ]
         },
         {
           "h": "Portals",
-          "t": 1529
+          "t": 1559.5,
+          "ts": [
+            1559.5,
+            1529
+          ]
         },
         {
           "h": "Countless of the very same kind",
-          "t": 1757
+          "t": 1792,
+          "ts": [
+            1792,
+            1757
+          ]
         },
         {
           "h": "The mind-moment",
-          "t": 1925
+          "t": 1963,
+          "ts": [
+            1963,
+            1925.5
+          ]
         },
         {
           "h": "Kalpas within kalpas",
-          "t": 1965
+          "t": 2004.5,
+          "ts": [
+            2004.5,
+            1965
+          ]
         },
         {
           "h": "Heavens, hells and Chapter 31",
-          "t": 1999.5
+          "t": 2039,
+          "ts": [
+            2039,
+            1999.5
+          ]
         },
         {
           "h": "What a long stay feels like",
-          "t": 2107
+          "t": 2146.8,
+          "ts": [
+            2146.8,
+            2107
+          ]
         },
         {
           "h": "Monads",
-          "t": 2317
+          "t": 2361.2,
+          "ts": [
+            2361.2,
+            2317
+          ]
         },
         {
           "h": "Closing",
-          "t": 2456
+          "t": 2502,
+          "ts": [
+            2502,
+            2456
+          ]
         },
         {
           "h": "Loving-kindness for all sentient beings",
-          "t": 2762
+          "t": 2814.2,
+          "ts": [
+            2814.2,
+            2762
+          ]
         }
       ],
-      "chapterCards": true
+      "chapterCards": true,
+      "versions": true
     }
   ]
 }
