@@ -265,11 +265,11 @@
   .videoPanel .frame, .videoPanel .controls, .videoPanel .vtabs{ flex:0 0 auto; }
   /* Part 1 / Part 2 switch: one slanted strip sitting on the video's top edge; a tint with a
      top accent line slides to the chosen part */
-  .vtabs{ position:relative; display:inline-flex; align-self:flex-start; margin:0 0 0 0;
+  .vtabs{ position:relative; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; align-self:flex-start; margin:0 0 0 0;
         border:1px solid var(--border); border-bottom:0; overflow:hidden; background:var(--card);
         border-radius:10px 10px 0 0; font-family:system-ui,sans-serif; }
-  .vtabs .vtab{ all:unset; position:relative; z-index:1; cursor:pointer; user-select:none;
-        font-size:.82rem; padding:.42rem 1.15rem; color:var(--muted); transition:color .25s; }
+  .vtabs .vtab{ all:unset; position:relative; z-index:1; cursor:pointer; user-select:none; text-align:center;
+        font-size:.8rem; padding:.4rem .9rem; color:var(--muted); transition:color .25s; }
   .vtabs .vtab + .vtab{ border-left:1px solid var(--border); }
   .vtabs .vtab:hover{ color:var(--fg); }
   .vtabs .vtab.on{ color:var(--fg); }
