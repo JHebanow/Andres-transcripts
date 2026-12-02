@@ -315,6 +315,9 @@
   .rateIcon{ background:none; border:none; padding:2px; cursor:pointer; color:var(--muted);
         display:inline-flex; border-radius:6px; }
   .rateIcon:hover{ color:var(--accent); }
+  .musicIcon{ margin-top:6px; }
+  .musicIcon.on{ color:var(--accent); }
+  .musicIcon.on .slash{ display:none; }
   #rateVal{ line-height:1; white-space:nowrap; }
   .vslider{ position:relative; flex:1 1 auto; width:24px; min-height:60px; cursor:pointer;
         touch-action:none; outline:none; border-radius:6px; }
@@ -1775,7 +1778,7 @@ async function renderNote(note, params){
     + '<div class="sidePanel' + (hasVideo ? ' videoPanel' : '') + '">'
     +   (hasVideo ?
         '<div class="sideRsz" id="sideRsz" title="Drag to resize · double-click to reset"></div>'
-      + (vids.length > 1
+      + (vids.length > 1 && !note.versions
           ? '<div class="vtabs" role="tablist" style="--n:' + vids.length + ';--i:0"><span class="vind"></span>' + vids.map((v,i) =>
               '<button class="vtab' + (i===0?' on':'') + '" type="button" role="tab" data-i="' + i + '"><span>' + esc(v.label) + '</span></button>').join('') + '</div>'
           : '')
@@ -1788,6 +1791,13 @@ async function renderNote(note, params){
       +     ' aria-valuemin="0" aria-valuemax="7" aria-valuenow="3" data-tip="Playback speed (Shift+&lt; / Shift+&gt;)">'
       +     '<span class="vtrack"></span><span class="vfill"></span><span class="vticks" id="rateTicks"></span><span class="vthumb"></span></div>'
       +   '<span id="rateVal">1×</span>'
+      // two recordings of the same talk: a music-note switch (off = no music, the default)
+      + (note.versions && vids.length > 1
+          ? '<button class="rateIcon musicIcon" id="musicBtn" type="button" role="switch" aria-checked="false"'
+          +   ' aria-label="Background music" data-tip="Background music: off">'
+          +   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+          +   '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>'
+          : '')
       + '</div></div>'
       + '<div class="controls">'
       + (hasSync ? '<label class="tgl" data-tip="Scroll the transcript to follow the video">Auto-scroll'
@@ -1821,6 +1831,8 @@ async function renderNote(note, params){
     document.querySelectorAll('.vtab').forEach(b =>
       b.addEventListener('click', () => selectVid(+b.dataset.i)));
     placeVind(0, true);
+    const mb = $('#musicBtn');
+    if (mb) mb.addEventListener('click', () => selectVid(activeVid ? 0 : 1));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeVind(activeVid, true));
     initSpeedSlider();
     $('#nowSec').addEventListener('mousedown', e => e.preventDefault());   // keep the text selection
@@ -2025,6 +2037,11 @@ function switchVid(i, startT, play = true){
   updateVersionTimes();
   document.querySelectorAll('.vtab').forEach((x,ix) => x.classList.toggle('on', ix === i));
   placeVind(i);
+  const mb = $('#musicBtn');
+  if (mb){
+    mb.classList.toggle('on', i === 1); mb.setAttribute('aria-checked', i === 1 ? 'true' : 'false');
+    mb.dataset.tip = 'Background music: ' + (i === 1 ? 'on' : 'off');
+  }
   if (player && player.loadVideoById){
     if (!play && player.cueVideoById)          // load it ready to play, but leave starting it to the viewer
       player.cueVideoById({videoId: curVids[i].id, startSeconds: startT || 0});
