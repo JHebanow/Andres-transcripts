@@ -274,9 +274,10 @@
   .vtabs .vtab:hover{ color:var(--fg); }
   .vtabs .vtab.on{ color:var(--fg); }
   .vtabs .vtab:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
-  .vtabs .vind{ position:absolute; top:0; bottom:0; left:0; width:calc(100% / var(--n, 2));
+  /* placed on the chosen button by placeVind() (measured, so it always matches the button's edges) */
+  .vtabs .vind{ position:absolute; top:0; bottom:0; left:0; width:0;
         background:var(--accent-soft); box-shadow:inset 0 2px 0 var(--accent);
-        transform:translateX(calc(var(--i, 0) * 100%)); transition:transform .3s cubic-bezier(.4,0,.2,1); }
+        transition:left .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1); }
   .vtabs + .vrow .frame{ border-top-left-radius:0; }
   .sideRsz{ position:absolute; left:-17px; top:0; bottom:0; width:14px; cursor:ew-resize;
         display:flex; align-items:center; justify-content:center; touch-action:none; }
@@ -1432,6 +1433,7 @@ function placeToc(){
   }
 }
 window.addEventListener('resize', placeToc);
+window.addEventListener('resize', () => placeVind(activeVid, true));
 /* header height (it wraps on phones) so the pinned video sits right under it */
 function syncHeaderHeight(){
   const h = document.querySelector('header.site');
@@ -1818,6 +1820,8 @@ async function renderNote(note, params){
     initSideResize();
     document.querySelectorAll('.vtab').forEach(b =>
       b.addEventListener('click', () => selectVid(+b.dataset.i)));
+    placeVind(0, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeVind(activeVid, true));
     initSpeedSlider();
     $('#nowSec').addEventListener('mousedown', e => e.preventDefault());   // keep the text selection
     $('#nowSec').addEventListener('click', async () => {
@@ -2020,7 +2024,7 @@ function switchVid(i, startT, play = true){
   activeVid = i;
   updateVersionTimes();
   document.querySelectorAll('.vtab').forEach((x,ix) => x.classList.toggle('on', ix === i));
-  const vt = document.querySelector('.vtabs'); if (vt) vt.style.setProperty('--i', i);
+  placeVind(i);
   if (player && player.loadVideoById){
     if (!play && player.cueVideoById)          // load it ready to play, but leave starting it to the viewer
       player.cueVideoById({videoId: curVids[i].id, startSeconds: startT || 0});
@@ -2037,6 +2041,14 @@ function selectVid(i){
   const first = sections.filter(s => s.v === i).sort((a, b) => a.t - b.t)[0];
   if (first) smoothScrollTo(first.head);
   setTimeout(() => syncNow(false), 300);
+}
+function placeVind(i, instant){
+  const vt = document.querySelector('.vtabs'), b = vt && vt.querySelectorAll('.vtab')[i], ind = vt && vt.querySelector('.vind');
+  if (!b || !ind) return;
+  if (instant) ind.style.transition = 'none';
+  ind.style.left = b.offsetLeft + 'px';
+  ind.style.width = b.offsetWidth + 'px';
+  if (instant){ void ind.offsetWidth; ind.style.transition = ''; }
 }
 /* chapter chips and chapter-list times show the times of the recording that's loaded */
 function updateVersionTimes(){
