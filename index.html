@@ -504,8 +504,8 @@
   #resume:hover{ border-color:var(--accent); }
 
   /* ---------- mobile drawers ---------- */
-  .drawerTab{ display:none; position:fixed; top:42%; z-index:205; padding:.9rem .32rem;
-        font-family:system-ui,sans-serif; font-size:.72rem; letter-spacing:.06em;
+  .drawerTab{ display:none; position:fixed; top:42%; z-index:205; padding:.8rem .14rem;
+        font-family:system-ui,sans-serif; font-size:.64rem; letter-spacing:.05em; line-height:1;
         writing-mode:vertical-rl; text-orientation:mixed; cursor:pointer;
         background:var(--card); color:var(--muted); border:1px solid var(--border); }
   .drawerTab.left{ left:0; border-left:none; border-radius:0 8px 8px 0; }
@@ -561,10 +561,18 @@
     #searchBox::placeholder{ color:transparent; }
     #searchBox{ background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa0a8' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M20 20l-4.6-4.6'/%3E%3C/svg%3E") no-repeat center / 15px; }
     #searchBox:focus{ background-image:none; }
-    #searchBox:focus{ width:60vw; }
     #searchBox:focus::placeholder{ color:var(--muted); }
     header.site .spacer{ display:none; }
     .searchWrap{ margin-left:auto; }
+    /* opening the search slides the logo, title and buttons away to the left: the box takes the row */
+    header.site{ flex-wrap:nowrap; overflow:hidden; }
+    header.site > img.logo, header.site > a.home, header.site #pageActions > *{
+        max-width:16rem; transition:max-width .28s ease, opacity .2s ease, margin .28s ease, padding .28s ease; }
+    header.site.searching > img.logo, header.site.searching > a.home, header.site.searching #pageActions > *{
+        max-width:0; opacity:0; margin:0 !important; padding-left:0 !important; padding-right:0 !important;
+        border-width:0 !important; overflow:hidden; white-space:nowrap; pointer-events:none; }
+    header.site.searching .searchWrap{ flex:1 1 auto; margin-left:0; }
+    header.site.searching #searchBox{ width:100%; }
   }
   #vidToggle{ display:none; }
   .err{ color:#c0392b; font-family:system-ui,sans-serif; }
@@ -1525,7 +1533,13 @@ function initGlobalUI(){
     if (q.length < 2){ closeSearch(); return; }
     searchT = setTimeout(async () => { await ensureIndex(); runSearch(q); }, 220);
   });
-  sb.addEventListener('focus', () => { if (sb.value.trim().length >= 2) sb.dispatchEvent(new Event('input')); });
+  sb.addEventListener('focus', () => {
+    document.querySelector('header.site').classList.add('searching');
+    if (sb.value.trim().length >= 2) sb.dispatchEvent(new Event('input'));
+  });
+  sb.addEventListener('blur', () => setTimeout(() => {   // after a tap on a result has been handled
+    if (document.activeElement !== sb) document.querySelector('header.site').classList.remove('searching');
+  }, 150));
   document.addEventListener('click', e => {
     if (!e.target.closest('.searchWrap')) closeSearch();
   });
@@ -1930,7 +1944,7 @@ function decorateArticle(note, hasSync){
   });
 
   const tsByHead = {};
-  (note.timestamps || []).forEach(x => { tsByHead[norm(x.h)] = {t: x.t, v: x.v || 0}; });
+  (note.timestamps || []).forEach(x => { tsByHead[norm(x.h)] = {t: x.t, v: x.v || 0, ts: x.ts}; });
 
   const kids = Array.from(art.childNodes);
   art.innerHTML = '';
@@ -1945,15 +1959,21 @@ function decorateArticle(note, hasSync){
     if (isBreak){
       const e = tsByHead[norm(k.textContent)];
       if (e !== undefined){
-        sections.push({t:e.t, v:e.v, el:cur, head:k});
+        // "versions": several recordings of the same talk (e.g. with / without music), each with its own
+        // times; one section per recording, and the one of the video that's loaded is the one used
+        if (note.versions && Array.isArray(e.ts)) e.ts.forEach((tv, vi) => sections.push({t: tv, v: vi, el: cur, head: k}));
+        else sections.push({t:e.t, v:e.v, el:cur, head:k});
         if (hasSync){
           k.classList.add('stamped');
           const chip = document.createElement('span');
           chip.className = 'chip';
-          chip.textContent = '▶ ' + (curVids.length > 1 && curVids[e.v] ? curVids[e.v].label + ' · ' : '') + fmt(e.t);
+          chip.textContent = '▶ ' + (!note.versions && curVids.length > 1 && curVids[e.v] ? curVids[e.v].label + ' · ' : '') + fmt(e.t);
           k.appendChild(chip);
           k.title = 'Jump video to ' + fmt(e.t);
-          k.addEventListener('click', () => seekSection(e.t, e.v));
+          k.addEventListener('click', () => {
+            const sv = note.versions ? sections.find(x => x.head === k && x.v === activeVid) : null;
+            sv ? seekSection(sv.t, sv.v) : seekSection(e.t, e.v);
+          });
         }
       }
     }
@@ -1972,8 +1992,10 @@ function decorateArticle(note, hasSync){
     l.addEventListener('click', async e => {
       e.stopPropagation();                       // don't trigger the seek-on-click of stamped headings
       const base = shareUrl(note.slug);
-      const url = e2 !== undefined
-        ? base + '?t=' + Math.floor(e2.t) + (e2.v ? '&v=' + e2.v : '')
+      const sv = note.versions ? sections.find(x => x.head === h && x.v === activeVid) : null;
+      const e3 = sv ? {t: sv.t, v: sv.v} : e2;
+      const url = e3 !== undefined
+        ? base + '?t=' + Math.floor(e3.t) + (e3.v ? '&v=' + e3.v : '')
         : base + '?h=' + h.id;
       try{ await navigator.clipboard.writeText(url); }catch(err){ return; }
       l.textContent = '✓'; setTimeout(() => l.textContent = '🔗', 1200);
@@ -1985,7 +2007,18 @@ function decorateArticle(note, hasSync){
 /* switch the panel player to another video of the same note */
 function switchVid(i, startT, play = true){
   if (!curVids[i]) return;
+  if (curNote && curNote.versions && startT == null && i !== activeVid){
+    // same talk, other recording: continue from the same passage (same paragraph, same offset into it)
+    let t = 0, playing = false;
+    try{ t = player.getCurrentTime(); playing = player.getPlayerState() === 1; }catch(e){}
+    const mine = paraItems.filter(x => x.v === activeVid), theirs = paraItems.filter(x => x.v === i);
+    let k = -1; mine.forEach((x, n) => { if (x.t <= t) k = n; });
+    const other = k >= 0 ? theirs.find(x => x.el === mine[k].el) : null;
+    startT = other ? Math.max(0, other.t + (t - mine[k].t)) : 0;
+    play = playing;
+  }
   activeVid = i;
+  updateVersionTimes();
   document.querySelectorAll('.vtab').forEach((x,ix) => x.classList.toggle('on', ix === i));
   const vt = document.querySelector('.vtabs'); if (vt) vt.style.setProperty('--i', i);
   if (player && player.loadVideoById){
@@ -1999,10 +2032,23 @@ function switchVid(i, startT, play = true){
    transcript to where that video begins */
 function selectVid(i){
   if (i === activeVid) return;
+  if (curNote && curNote.versions){ switchVid(i); setTimeout(() => syncNow(false), 300); return; }
   switchVid(i, 0, false);
   const first = sections.filter(s => s.v === i).sort((a, b) => a.t - b.t)[0];
   if (first) smoothScrollTo(first.head);
   setTimeout(() => syncNow(false), 300);
+}
+/* chapter chips and chapter-list times show the times of the recording that's loaded */
+function updateVersionTimes(){
+  if (!curNote || !curNote.versions) return;
+  for (const s of sections){
+    if (s.v !== activeVid) continue;
+    const chip = s.head.querySelector('.chip');
+    if (chip) chip.textContent = '▶ ' + fmt(s.t);
+    s.head.title = 'Jump video to ' + fmt(s.t);
+    const tt = document.querySelector('#toc .t[data-head="' + CSS.escape(s.head.id) + '"]');
+    if (tt) tt.textContent = fmt(s.t);
+  }
 }
 function seekSection(t, v){
   if (!player) return;
@@ -2025,7 +2071,7 @@ function buildToc(hasSync){
     a.textContent = (h.dataset.title || h.textContent).trim();
     const e = tsByHead[h.dataset.plain || norm(a.textContent)];
     if (hasSync && e !== undefined){
-      const s = document.createElement('span'); s.className = 't'; s.textContent = fmt(e.t);
+      const s = document.createElement('span'); s.className = 't'; s.textContent = fmt(e.t); s.dataset.head = h.id;
       a.appendChild(s);
     }
     a.addEventListener('click', e => {
@@ -2184,41 +2230,48 @@ function paraText(el){
 async function loadParaSync(note, params){
   paraItems = []; curPara = null; clearSent(); selLink = null;
   const stem = note.file.replace(/^.*\//, '').replace(/\.md$/i, '');
-  let data;
-  try{
-    const r = await fetch(encodeURI('sync/' + stem + '.sync.json'), {cache:'no-store'});
-    if (!r.ok) return;
-    data = await r.json();
-  }catch(e){ return; }
-  if (curNote !== note || !data || !Array.isArray(data.paras)) return;
+  const nv = note.versions ? curVids.length : 1;            // versions: sync/<name>.sync.json, <name>.v1.sync.json …
+  const files = [];
+  for (let vi = 0; vi < nv; vi++){
+    try{
+      const r = await fetch(encodeURI('sync/' + stem + (vi ? '.v' + vi : '') + '.sync.json'), {cache:'no-store'});
+      files.push(r.ok ? await r.json() : null);
+    }catch(e){ files.push(null); }
+  }
+  if (curNote !== note || !files[0] || !Array.isArray(files[0].paras)) return;
   const art = $('#article');
   if (!art) return;
   const els = Array.from(art.querySelectorAll('p, li')).filter(el =>
     !el.closest('.footnotes, .further, figure, .fig-interactive, table') &&
     !(el.tagName === 'P' && el.closest('li')));
-  const list = data.paras, missed = [];
-  let j = 0;
-  const seen = new Set();
-  for (const el of els){
-    const toks = syncTokens(paraText(el));
-    if (!toks.length) continue;
-    const key = toks.slice(0, 8).join(' '), short = toks.slice(0, 5).join(' ');
-    let hit = -1;
-    for (let k = j; k < Math.min(list.length, j + 12); k++){
-      const lk = list[k].k || '';
-      if (lk === key || (toks.length >= 5 && lk.split(' ').slice(0, 5).join(' ') === short)){ hit = k; break; }
+  const missed = [];
+  files.forEach((data, vi) => {
+    if (!data || !Array.isArray(data.paras)) return;
+    const list = data.paras;
+    let j = 0;
+    const seen = new Set();
+    for (const el of els){
+      const toks = syncTokens(paraText(el));
+      if (!toks.length) continue;
+      const key = toks.slice(0, 8).join(' '), short = toks.slice(0, 5).join(' ');
+      let hit = -1;
+      for (let k = j; k < Math.min(list.length, j + 12); k++){
+        const lk = list[k].k || '';
+        if (lk === key || (toks.length >= 5 && lk.split(' ').slice(0, 5).join(' ') === short)){ hit = k; break; }
+      }
+      if (hit < 0){ if (!vi) missed.push(el); continue; }   // paragraph not in the file: it inherits the one before
+      j = hit + 1;
+      if (list[hit].u) continue;                   // a quote only shown on screen, never read out: never highlighted
+      const sec = el.closest('section.chunk');
+      const s = sections.find(x => x.el === sec);
+      const item = {el, t: +list[hit].t || 0, s: Array.isArray(list[hit].s) ? list[hit].s : null,
+                    se: Array.isArray(list[hit].se) ? list[hit].se : [], x: list[hit].x != null ? +list[hit].x : null,
+                    v: note.versions ? vi : (list[hit].v != null ? +list[hit].v : (s ? s.v : 0)),
+                    sec, first: !seen.has(sec)};
+      seen.add(sec);
+      paraItems.push(item);
     }
-    if (hit < 0){ missed.push(el); continue; }   // paragraph not in the file: it inherits the one before
-    j = hit + 1;
-    if (list[hit].u) continue;                   // a quote only shown on screen, never read out: never highlighted
-    const sec = el.closest('section.chunk');
-    const s = sections.find(x => x.el === sec);
-    const item = {el, t: +list[hit].t || 0, s: Array.isArray(list[hit].s) ? list[hit].s : null,
-                  se: Array.isArray(list[hit].se) ? list[hit].se : [], x: list[hit].x != null ? +list[hit].x : null, v: list[hit].v != null ? +list[hit].v : (s ? s.v : 0),
-                  sec, first: !seen.has(sec)};
-    seen.add(sec);
-    paraItems.push(item);
-  }
+  });
   if (!paraItems.length) return;
   alignToChapters();
   const st = $('#sentTgl');
@@ -2255,7 +2308,7 @@ function showSyncCheck(missed){
    So the chapter, paragraph and sentence highlights always change together at a chapter break. */
 function alignToChapters(){
   for (const sec of sections){
-    const fi = paraItems.findIndex(x => x.sec === sec.el);
+    const fi = paraItems.findIndex(x => x.sec === sec.el && x.v === sec.v);
     if (fi < 0) continue;
     paraItems.forEach((it, i) => {
       if (it.v !== sec.v) return;
