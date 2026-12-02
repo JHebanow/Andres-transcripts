@@ -204,11 +204,19 @@ And I do think that, at least in this reality — yes, we have Buddhism, and yes
 
 [^naga-versions]: **The nāga versions (tradition).** Nāgārjuna is said to have found three versions in the nāga palace. The longest had verses as numerous as the atoms in ten great trichiliocosms — roughly 10⁶⁰ verses, if each of the 10⁹ worlds held as many atoms as the Earth (~10⁵⁰). He brought back the shortest: 100,000 verses.
 
-[^mc-owens]: MC Owens's "Visual Buddhism" talks at the SF Dharma Collective, acknowledged in the video as a major inspiration for this series: ["Escape from Samsara: Introduction to Buddhist Cosmology"](https://www.youtube.com/watch?v=6agAavZTEK0), ["The Inconceivable Realm: A visual introduction to Mahayana Buddhist Cosmology"](https://www.youtube.com/watch?v=UMQeFiwacbQ), and ["Oceans of Worlds: The Cosmology of Avatamsaka Buddhism"](https://www.youtube.com/watch?v=ei3dA2G-O7o).
+[^mc-owens]: MC Owens's "Visual Buddhism" talks at the SF Dharma Collective, acknowledged in the video as a major inspiration for this series:
+
+    - ["Escape from Samsara: Introduction to Buddhist Cosmology"](https://www.youtube.com/watch?v=6agAavZTEK0)
+    - ["The Inconceivable Realm: A visual introduction to Mahayana Buddhist Cosmology"](https://www.youtube.com/watch?v=UMQeFiwacbQ)
+    - ["Oceans of Worlds: The Cosmology of Avatamsaka Buddhism"](https://www.youtube.com/watch?v=ei3dA2G-O7o)
 
 [^heart]: [QRI HEART](https://heart.qri.org/) (High Energy Awareness Research Team), the Qualia Research Institute's team for research in meditation and psychedelic settings.
 
-[^guided-tours]: The three guided tours: ["Guided Tour of The Flower Treasury Ocean of Worlds (Chapter 5) in the Avataṃsaka Sūtra"](https://www.youtube.com/watch?v=_a5zeFjQh7s), ["Guided Tour of the Oceans of Worlds (Chapters 2 and 4) in the Avataṃsaka Sūtra"](https://youtu.be/jaZDEGXCtpM), and ["Guided Tour of the Sahā World (Chapters 5 to 9) in the Avataṃsaka Sūtra"](https://youtu.be/4laN7kfH36E).
+[^guided-tours]: The three guided tours:
+
+    - ["Guided Tour of The Flower Treasury Ocean of Worlds (Chapter 5) in the Avataṃsaka Sūtra"](https://www.youtube.com/watch?v=_a5zeFjQh7s)
+    - ["Guided Tour of the Oceans of Worlds (Chapters 2 and 4) in the Avataṃsaka Sūtra"](https://youtu.be/jaZDEGXCtpM)
+    - ["Guided Tour of the Sahā World (Chapters 5 to 9) in the Avataṃsaka Sūtra"](https://youtu.be/4laN7kfH36E)
 
 [^measured-flat]: **What is measured flat.** The large-scale curvature of space: Planck 2018 finds Ω_K = 0.001 ± 0.002. The sūtra's geometry is about other scales, and it is weirder.
 
