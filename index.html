@@ -2046,8 +2046,8 @@ function placeVind(i, instant){
   const vt = document.querySelector('.vtabs'), b = vt && vt.querySelectorAll('.vtab')[i], ind = vt && vt.querySelector('.vind');
   if (!b || !ind) return;
   if (instant) ind.style.transition = 'none';
-  ind.style.left = b.offsetLeft + 'px';
-  ind.style.width = b.offsetWidth + 'px';
+  ind.style.left = (b.offsetLeft + b.clientLeft) + 'px';      // inside the button's divider line, not over it
+  ind.style.width = b.clientWidth + 'px';
   if (instant){ void ind.offsetWidth; ind.style.transition = ''; }
 }
 /* chapter chips and chapter-list times show the times of the recording that's loaded */
