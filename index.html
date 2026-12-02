@@ -2046,8 +2046,11 @@ function placeVind(i, instant){
   const vt = document.querySelector('.vtabs'), b = vt && vt.querySelectorAll('.vtab')[i], ind = vt && vt.querySelector('.vind');
   if (!b || !ind) return;
   if (instant) ind.style.transition = 'none';
-  ind.style.left = (b.offsetLeft + b.clientLeft) + 'px';      // inside the button's divider line, not over it
-  ind.style.width = b.clientWidth + 'px';
+  // exact (sub-pixel) box of the button, inside its divider line, relative to the switch's padding box
+  const r = b.getBoundingClientRect(), pr = vt.getBoundingClientRect();
+  const bl = parseFloat(getComputedStyle(b).borderLeftWidth) || 0;
+  ind.style.left = (r.left - pr.left - vt.clientLeft + bl) + 'px';
+  ind.style.width = (r.width - bl) + 'px';
   if (instant){ void ind.offsetWidth; ind.style.transition = ''; }
 }
 /* chapter chips and chapter-list times show the times of the recording that's loaded */
