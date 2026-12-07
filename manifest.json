@@ -2929,6 +2929,111 @@
       ],
       "chapterCards": true,
       "versions": true
+    },
+    {
+      "file": "transcripts/Full-Spectrum Superintelligence.md",
+      "slug": "full-spectrum-superintelligence",
+      "title": "Full-Spectrum Superintelligence: From Shape Rotator to Benevolent Rainbow God",
+      "navTitle": "Full-Spectrum Superintelligence",
+      "youtube": "d7AhsE57fwk",
+      "videos": [
+        {
+          "label": "Watch",
+          "id": "d7AhsE57fwk"
+        }
+      ],
+      "date": "2022-02-27",
+      "desc": "From IQ and the general intelligence factor to philosophical, meditative and existential intelligence, and what a full-spectrum superintelligence would do with its time.",
+      "timestamps": [
+        {
+          "h": "The qualia of the day: cuteness",
+          "t": 88
+        },
+        {
+          "h": "Samsara as the Cube",
+          "t": 249
+        },
+        {
+          "h": "Why are humans generally intelligent?",
+          "t": 523
+        },
+        {
+          "h": "Measuring intelligence: IQ and general mental ability",
+          "t": 884
+        },
+        {
+          "h": "Factor analysis and the g factor",
+          "t": 1011
+        },
+        {
+          "h": "Shape rotators versus wordsmiths",
+          "t": 1429
+        },
+        {
+          "h": "Spearman's law of diminishing returns",
+          "t": 1775
+        },
+        {
+          "h": "Intelligence is not normally distributed",
+          "t": 1874
+        },
+        {
+          "h": "Sigma Society and item response theory",
+          "t": 2015
+        },
+        {
+          "h": "Terence Tao and test construction",
+          "t": 2395
+        },
+        {
+          "h": "John von Neumann's blunder",
+          "t": 2654.8
+        },
+        {
+          "h": "Demis Hassabis and Alexander Shulgin",
+          "t": 2881
+        },
+        {
+          "h": "Intelligence as recruiting self-organizing principles",
+          "t": 3132
+        },
+        {
+          "h": "Philosophical and meditative intelligence",
+          "t": 3404
+        },
+        {
+          "h": "The rat that chews through the maze",
+          "t": 3576
+        },
+        {
+          "h": "Frame exiting",
+          "t": 3728
+        },
+        {
+          "h": "The medium of thought",
+          "t": 3908
+        },
+        {
+          "h": "Existential intelligence",
+          "t": 4006
+        },
+        {
+          "h": "What superintelligence is not",
+          "t": 4055
+        },
+        {
+          "h": "Full-spectrum superintelligence",
+          "t": 4186
+        },
+        {
+          "h": "Playing the Glass Bead Game",
+          "t": 4399
+        },
+        {
+          "h": "Thinking with smells",
+          "t": 4614.9
+        }
+      ]
     }
   ]
 }

@@ -454,7 +454,10 @@
   #lightbox{ position:fixed; inset:0; z-index:400; display:none; align-items:center;
         justify-content:center; background:#000a; backdrop-filter:blur(6px); cursor:zoom-out; }
   #lightbox.open{ display:flex; }
-  #lightbox img{ max-width:92vw; max-height:92vh; background:#f5f3ee; border-radius:10px; padding:10px; }
+  #lightbox img{ max-width:92vw; max-height:86vh; background:#f5f3ee; border-radius:10px; padding:10px; display:block; }
+  #lightbox .lbfig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+  #lightbox .lbcredit{ font:.78rem system-ui,sans-serif; color:#ddd; text-align:center; max-width:92vw; }
+  #lightbox .lbcredit a{ color:#cfc2f3; }
 
   /* wide video panel sacrifices the transcript list when space runs out */
   body.hide-nav nav.files{ display:none !important; }
@@ -603,7 +606,7 @@
 </header>
 <div id="app"><p class="loading wrap">Loading…</p></div>
 <div id="fnpop"></div>
-<div id="lightbox"><img alt=""></div>
+<div id="lightbox"><figure class="lbfig"><img alt=""><figcaption class="lbcredit"></figcaption></figure></div>
 <div id="keysHelp" role="dialog" aria-modal="true" aria-label="Shortcuts and tips"><div class="kbox">
  <div class="kcol">
   <h4>Keyboard shortcuts</h4>
@@ -768,7 +771,7 @@ function navInner(curSlug){
 /* links to other transcripts on this site: hovering one previews it in the left panel */
 function markCrossLinks(){
   for (const a of document.querySelectorAll('#article a[href^="#/"]')){
-    const slug = decodeURIComponent(a.getAttribute('href').slice(2));
+    const slug = decodeURIComponent(a.getAttribute('href').slice(2).split('?')[0]);
     if (manifest.notes.some(n => n.slug === slug)) a.classList.add('xref');
   }
 }
@@ -777,7 +780,7 @@ function markCrossLinks(){
 document.addEventListener('mouseover', e => {
   const a = e.target.closest && e.target.closest('a.xref');
   if (!a || a.contains(e.relatedTarget)) return;
-  const slug = decodeURIComponent(a.getAttribute('href').slice(2));
+  const slug = decodeURIComponent(a.getAttribute('href').slice(2).split('?')[0]);
   const t = document.querySelector('nav.files a[href="#/' + CSS.escape(slug) + '"]');
   if (!t || t.classList.contains('cur')) return;
   t.classList.add('peek');
@@ -842,6 +845,16 @@ function preprocess(src, notesByTitle){
         + '<path d="M12 17v5"/><path d="M9 10.76V4h6v6.76l2.5 2.74H6.5z"/><path d="M8 4h8"/></svg></button>'
         + '<img src="' + esc(encodeURI(p.file)) + '?v=' + BUST + '" alt="' + esc(p.alt) + '"></div></div>';
     });
+  // image embed directly followed (next line) by "<!-- credit: … -->" -> image whose credit line
+  // (markdown: links allowed) is shown only when the image is opened full-size
+  src = src.replace(/^!\[\[([^\]|]+?\.(?:svg|png|jpe?g|gif|webp))((?:\|[^\]|]*)*)\]\][ \t]*\r?\n[ \t]*<!--\s*credit:\s*([\s\S]*?)\s*-->[ \t]*$/gim,
+    (m, target, rest, credit) => {
+      const p = imgParts(target, rest);
+      return '<img src="' + esc(encodeURI(p.file)) + '?v=' + BUST + '" alt="' + esc(p.alt) + '"'
+        + ' data-credit="' + esc(md.renderInline(credit)) + '"'
+        + (p.side ? ' class="float-' + p.side + '"' : '')
+        + (p.width ? ' style="max-width:' + p.width + 'px"' : '') + '>';
+    });
   // image embed directly followed (next line) by an *italic line* -> figure with caption
   // inside the same frame. Optional width: ![[file.jpg|alt|420]] or ![[file.jpg|420]]
   src = src.replace(/^!\[\[([^\]|]+?\.(?:svg|png|jpe?g|gif|webp))((?:\|[^\]|]*)*)\]\][ \t]*\r?\n\*(.+)\*[ \t]*$/gim,
@@ -865,8 +878,16 @@ function preprocess(src, notesByTitle){
     (m, a, f, z) => a + 'illustrations/' + f + '?v=' + BUST + z);
   src = src.replace(/\[\[([^\]|]+?)(?:\|([^\]]*))?\]\]/g, (m, target, alias) => {
     const text = alias || target;
-    const hit = notesByTitle[norm(target)];
-    return hit ? '[' + text + '](#/' + hit.slug + ')' : text;
+    // [[File#Heading|text]] (Obsidian's link to a heading) opens that transcript at that chapter
+    const [file, heading] = target.split('#');
+    const hit = notesByTitle[norm(file)];
+    if (!hit) return text;
+    let q = '';
+    if (heading){
+      const ts = (hit.timestamps || []).find(x => norm(x.h) === norm(heading));
+      q = ts ? '?t=' + Math.floor(ts.t) + (ts.v ? '&v=' + ts.v : '') : '?h=' + slugify(heading);
+    }
+    return '[' + text + '](#/' + hit.slug + q + ')';
   });
   return src;
 }
@@ -1553,7 +1574,15 @@ function initGlobalUI(){
   const lb = $('#lightbox');
   document.addEventListener('click', e => {
     const img = e.target.closest('#article img');
-    if (img){ lb.querySelector('img').src = img.src; lb.classList.add('open'); return; }
+    if (img){
+      lb.querySelector('img').src = img.src;
+      const cr = lb.querySelector('.lbcredit');
+      cr.innerHTML = img.dataset.credit || '';                 // e.g. author and licence of a borrowed image
+      cr.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      cr.hidden = !img.dataset.credit;
+      lb.classList.add('open'); return;
+    }
+    if (e.target.closest('#lightbox .lbcredit a')) return;      // let credit links open
     if (e.target.closest('#lightbox')) lb.classList.remove('open');
   });
 
