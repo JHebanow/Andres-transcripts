@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect x="1" y="1" width="898" height="558" rx="14" fill="#fbfaf7" stroke="#d9d4ca" stroke-width="1.5"/>
+  <rect x="250.0" y="34.0" width="18.0" height="14.0" rx="3" fill="#6b7280" stroke="none" stroke-width="1"/>
+  <text x="276.0" y="46.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#6b7280" text-anchor="start">solved</text>
+  <rect x="350.0" y="34.0" width="18.0" height="14.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="376.0" y="46.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#6b7280" text-anchor="start">not solved</text>
+  <text x="275.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">A</text>
+  <text x="325.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">B</text>
+  <text x="375.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">C</text>
+  <text x="425.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">D</text>
+  <text x="475.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">E</text>
+  <text x="525.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">F</text>
+  <text x="575.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">G</text>
+  <text x="625.0" y="108.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" fill="#1f2933" text-anchor="middle">H</text>
+  <text x="450.0" y="82.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">Persons</text>
+  <rect x="253.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="303.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="353.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="403.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="453.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="503.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="553.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="603.0" y="123.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="253.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="303.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="353.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="403.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="453.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="503.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="553.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="603.0" y="151.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="253.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="303.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="353.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="403.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="453.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="503.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="553.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="603.0" y="179.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="253.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#c2551a" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="303.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="353.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="403.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="453.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="503.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="553.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="603.0" y="207.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#c2551a" stroke-width="1.2"/>
+  <rect x="228.0" y="123.0" width="6.0" height="106.0" rx="0" fill="#c2551a" stroke="none" stroke-width="1"/>
+  <text x="216.0" y="181.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#c2551a" text-anchor="end">Verbal items</text>
+  <line x1="662.0" y1="123.0" x2="662.0" y2="229.0" stroke="#c2551a" stroke-width="2" stroke-linecap="butt"/>
+  <text x="674.0" y="181.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#c2551a" text-anchor="start">Verbal factor</text>
+  <rect x="253.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="303.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="353.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="403.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="453.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="503.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="553.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="603.0" y="247.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="253.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="303.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="353.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="403.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="453.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="503.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="553.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="603.0" y="275.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="253.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="303.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="353.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="403.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="453.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="503.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="553.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#1d5fbf" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="603.0" y="303.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="253.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="303.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="353.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="403.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="453.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="503.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="553.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="603.0" y="331.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#1d5fbf" stroke-width="1.2"/>
+  <rect x="228.0" y="247.0" width="6.0" height="106.0" rx="0" fill="#1d5fbf" stroke="none" stroke-width="1"/>
+  <text x="216.0" y="305.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#1d5fbf" text-anchor="end">Math items</text>
+  <line x1="662.0" y1="247.0" x2="662.0" y2="353.0" stroke="#1d5fbf" stroke-width="2" stroke-linecap="butt"/>
+  <text x="674.0" y="305.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#1d5fbf" text-anchor="start">Math factor</text>
+  <rect x="253.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="303.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="353.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="403.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="453.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="503.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="553.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="603.0" y="371.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="253.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="303.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="353.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="403.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="453.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="503.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="553.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="603.0" y="399.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="253.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="303.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="353.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="403.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#2f7d4f" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="453.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="503.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="553.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="603.0" y="427.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="253.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="303.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="353.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="403.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="453.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="503.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="553.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="603.0" y="455.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <rect x="228.0" y="371.0" width="6.0" height="106.0" rx="0" fill="#2f7d4f" stroke="none" stroke-width="1"/>
+  <text x="216.0" y="429.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#2f7d4f" text-anchor="end">Visual-spatial items</text>
+  <line x1="662.0" y1="371.0" x2="662.0" y2="477.0" stroke="#2f7d4f" stroke-width="2" stroke-linecap="butt"/>
+  <text x="674.0" y="429.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#2f7d4f" text-anchor="start">Visual-spatial factor</text>
+  <rect x="253.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="303.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="353.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#6b7280" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="403.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="453.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="503.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#6b7280" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="553.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="603.0" y="495.0" width="44.0" height="22.0" rx="3" fill="#6b7280" stroke="#6b7280" stroke-width="1.2"/>
+  <rect x="228.0" y="495.0" width="6.0" height="22.0" rx="0" fill="#6b7280" stroke="none" stroke-width="1"/>
+  <text x="216.0" y="511.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" font-weight="700" fill="#6b7280" text-anchor="end">Trivia</text>
+  <line x1="662.0" y1="495.0" x2="662.0" y2="517.0" stroke="#6b7280" stroke-width="2" stroke-linecap="butt"/>
+  <text x="674.0" y="511.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#6b7280" text-anchor="start">No loading</text>
+  <line x1="850.0" y1="123.0" x2="850.0" y2="477.0" stroke="#1f2933" stroke-width="1.6" stroke-linecap="butt"/>
+  <line x1="842.0" y1="123.0" x2="850.0" y2="123.0" stroke="#1f2933" stroke-width="1.6" stroke-linecap="butt"/>
+  <line x1="842.0" y1="477.0" x2="850.0" y2="477.0" stroke="#1f2933" stroke-width="1.6" stroke-linecap="butt"/>
+  <text x="876.0" y="300.0" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="13" fill="#1f2933" text-anchor="middle" transform="rotate(-90 876.0 300.0)">All twelve also load on g</text>
+</svg>
