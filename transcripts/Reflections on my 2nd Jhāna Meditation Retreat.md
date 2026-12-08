@@ -244,7 +244,7 @@ I know this is a lot. Hopefully it will be helpful — if not now, then in the f
 
 [^zerfas]: Founder of [Jhourney](https://www.jhourney.io/), which runs jhāna retreats and has recorded EEG during jhāna states ([Fabus et al., 2026](https://www.biorxiv.org/content/10.64898/2026.06.27.734949.full.pdf)).
 
-[^zero-ontology]: David Pearce, ["Why Does Anything Exist?"](https://www.hedweb.com/nihilism/nihilf01.htm); see also ["Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness"](https://www.youtube.com/watch?v=KdDNfTREQJU).
+[^zero-ontology]: David Pearce, ["Why Does Anything Exist?"](https://www.hedweb.com/nihilism/nihilf01.htm); see also [[Why Does Anything Exist|Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness]] (transcript included on this site).
 
 [^hairy-ball]: The [hairy ball theorem](https://en.wikipedia.org/wiki/Hairy_ball_theorem) states that every continuous tangent vector field on a sphere vanishes somewhere; a torus admits one that vanishes nowhere. Each isolated zero carries an index (its winding number): +1 for a vortex, −1 for an antivortex. By the [Poincaré–Hopf theorem](https://en.wikipedia.org/wiki/Poincar%C3%A9%E2%80%93Hopf_theorem), the indices on a closed surface sum to its Euler characteristic — 2 for the sphere, 0 for the torus — so on a given surface a vortex can only be added together with an antivortex.
 

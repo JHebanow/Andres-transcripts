@@ -281,7 +281,7 @@ All right, this has been a little longer than usual, but I hope it was worth it.
 
 [^dimensions]: Ten and eleven are the spacetime dimensions of superstring theory and M-theory, in which all but four are compactified. In standard quantum mechanics, the wave function is defined on configuration space, whose dimension grows with the number of particles.
 
-[^zero-ontology]: ["Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness"](https://www.youtube.com/watch?v=KdDNfTREQJU).
+[^zero-ontology]: [[Why Does Anything Exist|Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness]] — transcript included on this site.
 
 [^dyson]: ["Are Brains Analogue or Digital? | Prof Freeman Dyson"](https://youtu.be/JLT6omWrvIw).
 

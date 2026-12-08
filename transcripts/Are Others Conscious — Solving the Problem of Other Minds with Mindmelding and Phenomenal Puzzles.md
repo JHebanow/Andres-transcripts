@@ -191,7 +191,7 @@ So, with that: Infinite bliss, everybody! Thank you so much. Take care, and see 
 
 [^replicators]: [[A Universal Plot - Consciousness vs Pure Replicators|A Universal Plot — Consciousness vs. Pure Replicators: Gene Servants or Blissful Autopoietic Beings?]] — transcript included on this site.
 
-[^zero-ontology]: ["Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness"](https://youtu.be/KdDNfTREQJU).
+[^zero-ontology]: [[Why Does Anything Exist|Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness]] — transcript included on this site.
 
 [^private-language]: Wittgenstein's private language argument (*Philosophical Investigations*, §§243–315) concludes that a language whose words refer to the speaker's immediate private sensations, and which is in principle intelligible only to that speaker, is impossible. Reading it as requiring an actual community of speakers (the "community view") is one contested interpretation among several. See ["Private Language"](https://plato.stanford.edu/entries/private-language/), *Stanford Encyclopedia of Philosophy*.
 

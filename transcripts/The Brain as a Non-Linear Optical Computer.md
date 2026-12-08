@@ -576,7 +576,7 @@ Infinite bliss, everybody. Take care. Until next time. Ciao.
 
 [^boundary]: The [binding problem](https://wiki.qri.org/wiki/Binding_Problem) (how disparate features come to be experienced as one unified whole) and its "overlooked cousin," the boundary problem (what makes one experience one experience and not part of another). Andrés and Chris Percy set out an EM-field-topology approach in ["Don't forget the boundary problem!"](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full) (*Frontiers in Human Neuroscience*, 2023).
 
-[^zero-ontology]: "Zero ontology": the view that the universe's total information/structure sums to zero, and that everything that exists arises from symmetry-breaking on that nothing, so that no net "something" is ever added. See Andrés's talk ["Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness"](https://www.youtube.com/watch?v=KdDNfTREQJU), and Arthur Witherall's essay on David Pearce's zero ontology, ["The Zero Ontology"](https://www.hedweb.com/witherall/zero.htm).
+[^zero-ontology]: "Zero ontology": the view that the universe's total information/structure sums to zero, and that everything that exists arises from symmetry-breaking on that nothing, so that no net "something" is ever added. See Andrés's talk [[Why Does Anything Exist|Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness]] (transcript included on this site), and Arthur Witherall's essay on David Pearce's zero ontology, ["The Zero Ontology"](https://www.hedweb.com/witherall/zero.htm).
 
 [^ninth]: The "unfabricated" attainment beyond the eight jhānas — *nirodha samāpatti*, the cessation of perception and feeling — is sometimes numbered as a ninth attainment.
 
