@@ -3034,6 +3034,164 @@
           "t": 4614.9
         }
       ]
+    },
+    {
+      "file": "transcripts/Why Does Anything Exist.md",
+      "slug": "why-does-anything-exist",
+      "title": "Why Does Anything Exist? Zero Ontology, Physical Information, and Pure Awareness",
+      "navTitle": "Why Does Anything Exist?",
+      "youtube": "KdDNfTREQJU",
+      "videos": [
+        {
+          "label": "Watch",
+          "id": "KdDNfTREQJU"
+        }
+      ],
+      "date": "2021-01-28",
+      "desc": "Why there is something rather than nothing, approached through zero ontology: the total of everything may sum to zero, in math, physics and meditative experience alike.",
+      "timestamps": [
+        {
+          "h": "The qualia of the day: nothing",
+          "t": 68
+        },
+        {
+          "h": "A meaningful question",
+          "t": 211
+        },
+        {
+          "h": "From causation to implication",
+          "t": 360
+        },
+        {
+          "h": "Illusion and the three characteristics",
+          "t": 521
+        },
+        {
+          "h": "Better pictures: the medium of thought",
+          "t": 854
+        },
+        {
+          "h": "Zero ontology",
+          "t": 1245
+        },
+        {
+          "h": "Math: the empty set",
+          "t": 1432
+        },
+        {
+          "h": "Physics: quantities that sum to zero",
+          "t": 1556
+        },
+        {
+          "h": "Quantum fields from symmetry",
+          "t": 1784
+        },
+        {
+          "h": "Path integrals and the Everett multiverse",
+          "t": 2022
+        },
+        {
+          "h": "Phenomenology: all colors at once",
+          "t": 2427
+        },
+        {
+          "h": "Jhānas and nothingness",
+          "t": 2672
+        },
+        {
+          "h": "Probing zero ontology empirically",
+          "t": 2928
+        },
+        {
+          "h": "God as unconstrained reality",
+          "t": 3284
+        },
+        {
+          "h": "Token identity and the zero point",
+          "t": 3366
+        },
+        {
+          "h": "A quantum Library of Babel",
+          "t": 3622
+        }
+      ],
+      "qualiacomputing": "https://qualiacomputing.com/2015/11/18/why-does-anything-exist/"
+    },
+    {
+      "file": "transcripts/The Slicing Problem for Computational Theories of Consciousness.md",
+      "slug": "slicing-problem",
+      "title": "The \"Slicing Problem\" for Computational Theories of Consciousness by Andrés Gómez-Emilsson & Chris Percy",
+      "navTitle": "The Slicing Problem",
+      "youtube": "6aNlUl1TWYg",
+      "videos": [
+        {
+          "label": "Watch",
+          "id": "6aNlUl1TWYg"
+        }
+      ],
+      "date": "2022-12-19",
+      "desc": "Why slicing a computer in half would double its consciousness under computational theories of mind, and how field topology avoids the problem.",
+      "timestamps": [
+        {
+          "h": "The qualia of the day: coriander",
+          "t": 79
+        },
+        {
+          "h": "The slicing problem and the theories it targets",
+          "t": 400
+        },
+        {
+          "h": "From the Chinese room to a sliceable computer",
+          "t": 492
+        },
+        {
+          "h": "Slicing doubles the amount of consciousness",
+          "t": 1032
+        },
+        {
+          "h": "Writing the paper",
+          "t": 1275
+        },
+        {
+          "h": "Water-based logic gates",
+          "t": 1457
+        },
+        {
+          "h": "Consciousness-multiplying exploits",
+          "t": 1617
+        },
+        {
+          "h": "Type and token interpretations",
+          "t": 1798
+        },
+        {
+          "h": "The argument tree",
+          "t": 2005
+        },
+        {
+          "h": "How QRI's view handles slicing",
+          "t": 2333
+        },
+        {
+          "h": "Marr's levels of analysis",
+          "t": 2585
+        },
+        {
+          "h": "Topological boundaries and holistic computing",
+          "t": 2957
+        },
+        {
+          "h": "Bootstrapping toward full non-epiphenomenalism",
+          "t": 3211
+        }
+      ],
+      "extras": [
+        {
+          "label": "The Slicing Problem: 3D visualization (2026, 4 min)",
+          "short": "3D visualization",
+          "id": "p5REMRrtW9E"
+        }
+      ]
     }
   ]
 }
