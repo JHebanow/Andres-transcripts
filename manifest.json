@@ -2001,6 +2001,7 @@
       ],
       "date": "2021-06-07",
       "desc": "Why digital computers may never be conscious: Marr's levels, the binding and boundary problems, and topological segmentation as an alternative to computationalism.",
+      "qri": "https://qri.org/blog/digital-sentience",
       "timestamps": [
         {
           "h": "The qualia of the day: the intentional stance",
@@ -3190,6 +3191,99 @@
           "label": "The Slicing Problem: 3D visualization (2026, 4 min)",
           "short": "3D visualization",
           "id": "p5REMRrtW9E"
+        }
+      ]
+    },
+    {
+      "file": "transcripts/Consciousness Isn't Substrate-Neutral.md",
+      "slug": "consciousness-isnt-substrate-neutral",
+      "title": "Consciousness Isn't Substrate-Neutral: From Dancing Qualia & Epiphenomena to Topology & Accelerators",
+      "navTitle": "Consciousness Isn't Substrate-Neutral",
+      "youtube": "BMUnN52i2Dg",
+      "videos": [
+        {
+          "label": "Watch",
+          "id": "BMUnN52i2Dg"
+        }
+      ],
+      "date": "2023-11-15",
+      "desc": "Why consciousness can't be built out of just any substrate: dancing qualia, epiphenomenalism, hybrid minds with conscious accelerators, and field topology.",
+      "timestamps": [
+        {
+          "h": "The qualia of the day: a four-molecule scent tetrahedron",
+          "t": 47
+        },
+        {
+          "h": "The case for substrate neutrality",
+          "t": 209
+        },
+        {
+          "h": "Chalmers's dancing qualia",
+          "t": 272
+        },
+        {
+          "h": "From epiphenomenalism to functionalism",
+          "t": 417
+        },
+        {
+          "h": "Hybrid minds and hardware accelerators",
+          "t": 593
+        },
+        {
+          "h": "Consciousness as a hardware accelerator",
+          "t": 856
+        },
+        {
+          "h": "Binding, gestalts, and valence",
+          "t": 966
+        },
+        {
+          "h": "Using valence to solve constraint problems",
+          "t": 1038
+        },
+        {
+          "h": "The sleight of hand: where information gets integrated",
+          "t": 1229
+        },
+        {
+          "h": "The thalamus as a quantum core",
+          "t": 1333
+        },
+        {
+          "h": "Is reality a causal graph of ones and zeros?",
+          "t": 1457
+        },
+        {
+          "h": "Topology at the base layer of reality",
+          "t": 1562
+        },
+        {
+          "h": "Frames of reference and points of view",
+          "t": 1760
+        },
+        {
+          "h": "Why frames of reference don't integrate information",
+          "t": 1874
+        },
+        {
+          "h": "Points of view: aperture and screen",
+          "t": 2136
+        },
+        {
+          "h": "The way out: fields and topology",
+          "t": 2357
+        },
+        {
+          "h": "Enriching our conception of computation",
+          "t": 2408
+        },
+        {
+          "h": "Qualia computing: DMT entities, soap bubbles, aerogel",
+          "t": 2534
+        },
+        {
+          "h": "An open question, and closing",
+          "t": 2651
         }
       ]
     }
